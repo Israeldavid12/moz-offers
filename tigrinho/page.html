@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assista o Vídeo Abaixo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset e Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #1a0f08;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Container Principal */
+    .main-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* Título Principal */
+    .headline {
+      text-align: center;
+      font-size: 21px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.35;
+      color: #ffffff;
+      margin-bottom: 20px;
+      letter-spacing: 0.01em;
+    }
+
+    @media (max-width: 540px) {
+      .headline {
+        font-size: 17px;
+      }
+    }
+
+    /* Container do Vídeo */
+    .video-container {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #000000;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Aviso abaixo do vídeo */
+    .sub-video-notice {
+      text-align: center;
+      color: #d6c7bc;
+      font-size: 14px;
+      font-weight: 400;
+      margin: 16px 0 24px 0;
+    }
+
+    /* Container da Seção de Comentários */
+    .comments-section {
+      background-color: #24160d;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Barra Superior dos Comentários */
+    .comments-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .info-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid #d6c7bc;
+      color: #d6c7bc;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-style: italic;
+      user-select: none;
+    }
+
+    .sort-filter {
+      color: #d6c7bc;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      user-select: none;
+    }
+
+    .sort-filter:hover {
+      color: #ffffff;
+    }
+
+    /* Item de Comentário Individual */
+    .comment-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .comment-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .comment-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background-color: #3a2417;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .comment-body-wrapper {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Balão do Comentário */
+    .comment-bubble {
+      background-color: #332014;
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .comment-author {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .comment-text {
+      font-size: 13.5px;
+      color: #f0e6df;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+
+    /* Rodapé do Comentário (Gostei, Respondente, Tempo e Reações) */
+    .comment-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 6px 0;
+      font-size: 12px;
+      color: #a8968a;
+    }
+
+    .comment-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .action-btn {
+      background: none;
+      border: none;
+      color: #a8968a;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.15s ease;
+    }
+
+    .action-btn:hover {
+      text-decoration: underline;
+      color: #d6c7bc;
+    }
+
+    .action-btn.liked {
+      color: #60a5fa;
+      font-weight: 700;
+    }
+
+    .comment-time {
+      color: #a8968a;
+      font-size: 12px;
+    }
+
+    .reaction-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #d6c7bc;
+      font-weight: 500;
+      user-select: none;
+    }
+
+    .reaction-icons {
+      display: inline-flex;
+      align-items: center;
+      letter-spacing: -1px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="main-wrapper">
+    <!-- Headline Principal -->
+    <h1 class="headline">
+      🏧 ASSISTA O VÍDEO ABAIXO 🏧<br />
+      PARA VER COMO RECEBER O SEU DINHEIRO
+    </h1>
+
+    <!-- Player de Vídeo VTurb -->
+    <div class="video-container">
+      <vturb-smartplayer id="vid-6b1c5416f1348a625575c9ce" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
+      <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/bc57c0de-f78c-434b-b765-bb75238ec35e/players/6b1c5416f1348a625575c9ce/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+    </div>
+
+    <!-- Texto Informativo abaixo do Vídeo -->
+    <p class="sub-video-notice">
+      Aguarde até o final do vídeo para receber as instruções de pagamento.
+    </p>
+
+    <!-- Seção de Comentários -->
+    <section class="comments-section" aria-label="Comentários">
+      <div class="comments-header">
+        <span class="info-icon" title="Comentários verificados">i</span>
+        <span class="sort-filter">Mais relevantes &#9662;</span>
+      </div>
+
+      <!-- Comentário 1 -->
+      <article class="comment-item">
+        <img
+          class="comment-avatar"
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
+          onerror="this.src='https://placehold.co/80x80/3a2417/f0e6df?text=CM'"
+          alt="Carlitos Mucavele"
+        />
+        <div class="comment-body-wrapper">
+          <div class="comment-bubble">
+            <div class="comment-author">Carlitos Mucavele</div>
+            <div class="comment-text">
+              Receba 8.450 MT no M-Pesa em 6 min, não acreditei quando vi uma notificação 🙏 🐯 Só siga o passo a passo do vídeo e trabalhei mesmo!
+            </div>
+          </div>
+          <div class="comment-footer">
+            <div class="comment-actions">
+              <button type="button" class="action-btn like-toggle" data-base="187">Gostei</button>
+              <button type="button" class="action-btn">Respondente</button>
+              <span class="comment-time">8 minutos</span>
+            </div>
+            <div class="reaction-badge">
+              <span class="reaction-icons">👍❤️</span>
+              <span class="like-count">187</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Comentário 2 -->
+      <article class="comment-item">
+        <img
+          class="comment-avatar"
+          src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=100&q=80"
+          onerror="this.src='https://placehold.co/80x80/3a2417/f0e6df?text=ET'"
+          alt="Eunice Tembe"
+        />
+        <div class="comment-body-wrapper">
+          <div class="comment-bubble">
+            <div class="comment-author">Eunice Tembe</div>
+            <div class="comment-text">
+              Caiu 6.200 MT no Emola agora mesmo 😭 ❤️ Tava precisando pagar a renda e Deus invejo essa vitória. Obrigada por compartilharem!
+            </div>
+          </div>
+          <div class="comment-footer">
+            <div class="comment-actions">
+              <button type="button" class="action-btn like-toggle" data-base="142">Gostei</button>
+              <button type="button" class="action-btn">Respondente</button>
+              <span class="comment-time">21 min</span>
+            </div>
+            <div class="reaction-badge">
+              <span class="reaction-icons">👍❤️</span>
+              <span class="like-count">142</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Comentário 3 -->
+      <article class="comment-item">
+        <img
+          class="comment-avatar"
+          src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80"
+          onerror="this.src='https://placehold.co/80x80/3a2417/f0e6df?text=JM'"
+          alt="Jossias Mabunda"
+        />
+        <div class="comment-body-wrapper">
+          <div class="comment-bubble">
+            <div class="comment-author">Jossias Mabunda</div>
+            <div class="comment-text">
+              Saquei 12.300 MT seguindo o vídeo 💯 Já é a segunda vez esta semana. Quem ainda duvida está a perder tempo a sério!
+            </div>
+          </div>
+          <div class="comment-footer">
+            <div class="comment-actions">
+              <button type="button" class="action-btn like-toggle" data-base="256">Gostei</button>
+              <button type="button" class="action-btn">Respondente</button>
+              <span class="comment-time">37 min</span>
+            </div>
+            <div class="reaction-badge">
+              <span class="reaction-icons">👍❤️</span>
+              <span class="like-count">256</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Comentário 4 -->
+      <article class="comment-item">
+        <img
+          class="comment-avatar"
+          src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80"
+          onerror="this.src='https://placehold.co/80x80/3a2417/f0e6df?text=AS'"
+          alt="Anabela Sitoe"
+        />
+        <div class="comment-body-wrapper">
+          <div class="comment-bubble">
+            <div class="comment-author">Anabela Sitoe</div>
+            <div class="comment-text">
+              Duvidei no início, mas recebi 5.700 MT na primeira tentativa 😂 valeu demais! Minha irmã já está a jogar também.
+            </div>
+          </div>
+          <div class="comment-footer">
+            <div class="comment-actions">
+              <button type="button" class="action-btn like-toggle" data-base="98">Gostei</button>
+              <button type="button" class="action-btn">Respondente</button>
+              <span class="comment-time">52 minutos</span>
+            </div>
+            <div class="reaction-badge">
+              <span class="reaction-icons">👍❤️</span>
+              <span class="like-count">98</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Comentário 5 -->
+      <article class="comment-item">
+        <img
+          class="comment-avatar"
+          src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80"
+          onerror="this.src='https://placehold.co/80x80/3a2417/f0e6df?text=HC'"
+          alt="Hélio Chissano"
+        />
+        <div class="comment-body-wrapper">
+          <div class="comment-bubble">
+            <div class="comment-author">Hélio Chissano</div>
+            <div class="comment-text">
+              Tava sem emprego há 3 meses, hoje tenho dinheiro pra ajudar em casa 🙌 O Tigrinho mudou minha vida. Obrigado quem criou este grupo!
+            </div>
+          </div>
+          <div class="comment-footer">
+            <div class="comment-actions">
+              <button type="button" class="action-btn like-toggle" data-base="211">Gostei</button>
+              <button type="button" class="action-btn">Respondente</button>
+              <span class="comment-time">1 hora</span>
+            </div>
+            <div class="reaction-badge">
+              <span class="reaction-icons">👍❤️</span>
+              <span class="like-count">211</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Comentário 6 -->
+      <article class="comment-item">
+        <img
+          class="comment-avatar"
+          src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=100&q=80"
+          onerror="this.src='https://placehold.co/80x80/3a2417/f0e6df?text=TM'"
+          alt="Telma Macuácua"
+        />
+        <div class="comment-body-wrapper">
+          <div class="comment-bubble">
+            <div class="comment-author">Telma Macuácua</div>
+            <div class="comment-text">
+              Caiu no Emola em 5 min, juro! ❤️ 🔥 Minha amiga não acreditou até eu mostrar o print. Agora ela também quer aprender.
+            </div>
+          </div>
+          <div class="comment-footer">
+            <div class="comment-actions">
+              <button type="button" class="action-btn like-toggle" data-base="167">Gostei</button>
+              <button type="button" class="action-btn">Respondente</button>
+              <span class="comment-time">2 horas</span>
+            </div>
+            <div class="reaction-badge">
+              <span class="reaction-icons">👍❤️</span>
+              <span class="like-count">167</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Comentário 7 -->
+      <article class="comment-item">
+        <img
+          class="comment-avatar"
+          src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=100&q=80"
+          onerror="this.src='https://placehold.co/80x80/3a2417/f0e6df?text=NC'"
+          alt="Nelson Cossa"
+        />
+        <div class="comment-body-wrapper">
+          <div class="comment-bubble">
+            <div class="comment-author">Nelson Cossa</div>
+            <div class="comment-text">
+              9.800 MT ontem, hoje voltei pra fazer de novo 🐯 🔥 Nunca pensei que dava pra ganhar assim todos os dias. É surreal!
+            </div>
+          </div>
+          <div class="comment-footer">
+            <div class="comment-actions">
+              <button type="button" class="action-btn like-toggle" data-base="89">Gostei</button>
+              <button type="button" class="action-btn">Respondente</button>
+              <span class="comment-time">3 horas</span>
+            </div>
+            <div class="reaction-badge">
+              <span class="reaction-icons">👍❤️</span>
+              <span class="like-count">89</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Comentário 8 -->
+      <article class="comment-item">
+        <img
+          class="comment-avatar"
+          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80"
+          onerror="this.src='https://placehold.co/80x80/3a2417/f0e6df?text=IM'"
+          alt="Ivete Manjate"
+        />
+        <div class="comment-body-wrapper">
+          <div class="comment-bubble">
+            <div class="comment-author">Ivete Manjate</div>
+            <div class="comment-text">
+              7.300 MT no Mpesa, Deus é bom 🙌 Paguei a escola dos miúdos e ainda sobrou. Quem não tenta não sabe o que está a perder.
+            </div>
+          </div>
+          <div class="comment-footer">
+            <div class="comment-actions">
+              <button type="button" class="action-btn like-toggle" data-base="134">Gostei</button>
+              <button type="button" class="action-btn">Respondente</button>
+              <span class="comment-time">4 horas</span>
+            </div>
+            <div class="reaction-badge">
+              <span class="reaction-icons">👍❤️</span>
+              <span class="like-count">134</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // Interatividade para o botão "Gostei" nos comentários
+    document.querySelectorAll('.like-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const footer = btn.closest('.comment-footer');
+        const countEl = footer.querySelector('.like-count');
+        const baseCount = parseInt(btn.getAttribute('data-base'), 10);
+
+        if (btn.classList.contains('liked')) {
+          btn.classList.remove('liked');
+          countEl.textContent = baseCount;
+        } else {
+          btn.classList.add('liked');
+          countEl.textContent = baseCount + 1;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
