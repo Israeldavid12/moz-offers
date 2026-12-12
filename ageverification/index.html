@@ -128,31 +128,70 @@
 <body>
 
   <main class="card">
-    <p class="subtitle-top">VERIFICAÇÃO DE IDADE</p>
-    <h1>És maior de 18 anos?</h1>
-    <p class="description">Confirma que tens idade legal para continuar.</p>
+    <p class="subtitle-top" id="subtitleTop">VERIFICAÇÃO DE IDADE</p>
+    <h1 id="title">És maior de 18 anos?</h1>
+    <p class="description" id="description">Confirma que tens idade legal para continuar.</p>
 
     <div class="actions">
       <button type="button" class="btn-yes" id="btnYes">SIM</button>
       <button type="button" class="btn-no" id="btnNo">NÃO</button>
     </div>
 
-    <p class="disclaimer">Ao continuar, confirmas que tens 18 anos ou mais.</p>
+    <p class="disclaimer" id="disclaimer">Ao continuar, confirmas que tens 18 anos ou mais.</p>
     <div class="blocked-msg" id="blockedMsg">
       Acesso restrito. Precisas de ter 18 anos ou mais para aceder a este conteúdo.
     </div>
   </main>
 
   <script>
+    const translations = {
+      pt: {
+        pageTitle: 'Verificação de Idade',
+        subtitleTop: 'VERIFICAÇÃO DE IDADE',
+        title: 'És maior de 18 anos?',
+        description: 'Confirma que tens idade legal para continuar.',
+        btnYes: 'SIM',
+        btnNo: 'NÃO',
+        disclaimer: 'Ao continuar, confirmas que tens 18 anos ou mais.',
+        blockedMsg: 'Acesso restrito. Precisas de ter 18 anos ou mais para aceder a este conteúdo.',
+        invalidUrl: 'URL de destino inválida ou não fornecida no parâmetro next_url.'
+      },
+      en: {
+        pageTitle: 'Age Verification',
+        subtitleTop: 'AGE VERIFICATION',
+        title: 'Are you 18 or older?',
+        description: 'Confirm that you are of legal age to continue.',
+        btnYes: 'YES',
+        btnNo: 'NO',
+        disclaimer: 'By continuing, you confirm that you are 18 years of age or older.',
+        blockedMsg: 'Access restricted. You must be 18 or older to access this content.',
+        invalidUrl: 'Invalid or missing destination URL in the next_url parameter.'
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const nextUrl = params.get('next_url');
+    const langParam = params.get('lang')?.toLowerCase();
+
+    // Usa inglês apenas se lang=en; caso contrário, mantém em português
+    const currentLang = langParam === 'en' ? 'en' : 'pt';
+    const t = translations[currentLang];
+
+    // Atualiza o atributo lang do HTML e todos os textos da interface
+    document.documentElement.lang = currentLang;
+    document.title = t.pageTitle;
+    document.getElementById('subtitleTop').textContent = t.subtitleTop;
+    document.getElementById('title').textContent = t.title;
+    document.getElementById('description').textContent = t.description;
+    document.getElementById('btnYes').textContent = t.btnYes;
+    document.getElementById('btnNo').textContent = t.btnNo;
+    document.getElementById('disclaimer').textContent = t.disclaimer;
+    document.getElementById('blockedMsg').textContent = t.blockedMsg;
+
     const btnYes = document.getElementById('btnYes');
     const btnNo = document.getElementById('btnNo');
     const blockedMsg = document.getElementById('blockedMsg');
 
-    // Lê o parâmetro ?next_url= da URL atual
-    const params = new URLSearchParams(window.location.search);
-    const nextUrl = params.get('next_url');
-
-    // Valida se o link é seguro (http/https ou caminho relativo) para evitar XSS (javascript:)
     function getSafeRedirectUrl(url) {
       if (!url) return null;
       try {
@@ -171,7 +210,7 @@
       if (safeUrl) {
         window.location.href = safeUrl;
       } else {
-        alert('URL de destino inválida ou não fornecida no parâmetro next_url.');
+        alert(t.invalidUrl);
       }
     });
 
