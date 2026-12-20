@@ -1,49 +1,185 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MZ NOTICIAS- VAZADOS DE MENORES</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet">
-    <script src="https://drop-payments.vercel.app/track-fb-cookies.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Não saia dessa página</title>
+  <meta name="description" content="Conteúdo exclusivo +18. Acesso restrito a maiores de idade.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:title" content="Não saia dessa página — Conteúdo +18">
+  <meta property="og:description" content="Conteúdo exclusivo +18. Acesso restrito a maiores de idade.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
+
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{background:#000;color:#fff;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    body{min-height:100vh}
+
+    .grain{
+      position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.35;
+      background-image:radial-gradient(circle,#fff 0,#fff .5px,transparent .5px);
+      background-size:3px 3px
+    }
+
+    .edge-dot{
+      position:fixed;top:26px;width:4px;height:4px;border-radius:50%;
+      background:#ff2b2b;opacity:.8;pointer-events:none;z-index:1
+    }
+    .edge-dot.l{left:max(14px,calc(50% - 240px + 14px))}
+    .edge-dot.r{right:max(14px,calc(50% - 240px + 14px))}
+
+    .page{
+      width:100%;max-width:480px;min-height:100vh;margin:0 auto;
+      padding:clamp(28px,8vw,44px) clamp(16px,5vw,20px) clamp(28px,8vw,44px);
+      background:radial-gradient(ellipse 120% 55% at 50% 0%,#2a0a0a 0%,#0a0a0a 55%,#070707 100%);
+      background-color:#0a0a0a;
+      display:flex;flex-direction:column;align-items:center;
+      gap:clamp(14px,4vw,18px);overflow:hidden
+    }
+
+    .topline{
+      position:relative;z-index:3;
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      text-align:center;
+      font-size:clamp(12px,3.2vw,13px);font-weight:700;
+      letter-spacing:.18em;text-transform:uppercase;
+      color:#ff5a5a;
+      text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.95)
+    }
+
+    .blink{
+      position:relative;width:9px;height:9px;border-radius:50%;
+      background:#ff2b2b;flex:none;
+      animation:blink 1s steps(1,end) infinite
+    }
+    .blink::after{
+      content:"";position:absolute;left:50%;top:50%;
+      width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
+      box-shadow:0 0 0 0 rgba(255,43,43,.6);
+      border:1px solid rgba(255,43,43,.7);
+      animation:ring 1.6s ease-out infinite
+    }
+    @keyframes blink{
+      0%{opacity:1}
+      50%{opacity:.12}
+      100%{opacity:.12}
+    }
+    @keyframes ring{
+      0%{transform:scale(1);opacity:.9}
+      100%{transform:scale(3.4);opacity:0}
+    }
+
+    h1{
+      position:relative;z-index:3;
+      font-family:'Playfair Display',serif;font-weight:900;
+      font-size:clamp(32px,9vw,44px);line-height:1.08;letter-spacing:-.5px;
+      text-align:center;color:#fff;
+      text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.95)
+    }
+    h1 em{font-style:italic;color:#ff5a5a}
+
+    .vsl{
+      position:relative;z-index:3;
+      width:100%;margin:0 auto;padding:0;
+      border-radius:16px;
+      border:1px solid rgba(255,59,59,.55);
+      overflow:hidden;
+      background:#0c0606;
+      box-shadow:0 0 38px rgba(255,43,43,.28),0 0 90px rgba(255,43,43,.12)
+    }
+    .vsl > [id$="_wrapper"],
+    .vsl vturb-smartplayer,
+    .vsl iframe{
+      width:100% !important;
+      max-width:none !important;
+      margin:0 !important;
+      display:block;
+      border:0;
+      border-radius:15px
+    }
+
+    .sub{
+      position:relative;z-index:3;
+      font-size:clamp(15px,4.2vw,18px);font-weight:500;line-height:1.6;
+      color:#e6e6e6;text-align:center;max-width:400px;
+      text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.95)
+    }
+    .sub b{color:#fff;font-weight:600}
+
+    .proof{
+      position:relative;z-index:3;
+      display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+      gap:10px 14px;
+      font-size:clamp(14px,3.8vw,15px);font-weight:500;
+      color:#e6e6e6;text-align:center;
+      text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.95)
+    }
+    .proof .stars{color:#ffb347;letter-spacing:2px;font-size:clamp(14px,3.8vw,15px)}
+    .proof b{color:#fff;font-weight:700}
+
+    .seal{
+      position:relative;z-index:3;
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      font-size:clamp(11px,3vw,12px);font-weight:700;
+      letter-spacing:.12em;text-transform:uppercase;
+      color:#ff5a5a;text-align:center;
+      text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.95)
+    }
+    .seal i{
+      display:flex;align-items:center;justify-content:center;
+      width:20px;height:20px;
+      border:1.5px solid #ff3b3b;border-radius:50%;
+      font-style:normal;font-size:10.5px;font-weight:700;
+      color:#ff5a5a;flex:none
+    }
+  </style>
 </head>
+<body>
 
-<body class="bg-white text-gray-900">
-    <div class="w-[100px]">
-        <img class="w-[100px] h-[50px]" src="/vazados/mz-news-logo.png" alt="Mz News Logo">
-    </div>
-    <div class="flex justify-center items-center border-t-2 w-full p-3 bg-white border-b-2">
-        <i class="bi bi-search text-lg"></i>
-    </div>
-    <div class="container mx-auto p-4">
-        <h1 class="text-4xl font-bold  mb-8">VIDEOS DE MENORES DE IDADE, VAZA NA INTERNET, CONFIRA A MATERIA PARA ACEDER AO LINK PARA DOWNLOAD</h1>
-    </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="edge-dot l" aria-hidden="true"></div>
+  <div class="edge-dot r" aria-hidden="true"></div>
 
-    <div class="mt-4 p-4 border-t border-b">
-        <p class="text-[#8C024E] font-bold">ATUALIDADE, DESTAQUE, ECONOMIA, NACIONAL</p>
+  <div class="page">
+
+    <div class="topline">
+      <span class="blink" aria-hidden="true"></span>
+      <span>NÃO SAIA DESSA PÁGINA</span>
     </div>
 
-    <img src="/vazados/minors.png" alt="">
+    <h1>
+      Trancamos a porta<br>
+      e deixamos a<br>
+      <em>câmera ligada</em>
+    </h1>
 
-    <div>
-         <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-lg">
-            <p class="text-lg mb-4">Um vazamento recente revelou vídeos perturbadores de menores de idade envolvidos em atos sexuais com adultos. As imagens, que circulam na internet, mostram cenas explícitas e preocupantes, levantando questões sobre a segurança e a proteção dessas crianças.</p>
-            <p class="text-lg mb-4">As autoridades estão investigando a origem do vazamento e a identidade dos responsáveis. No entanto, enquanto as investigações prosseguem, os vídeos continuam a ser compartilhados em plataformas online.</p>
-            <p class="text-lg mb-4">Para aqueles interessados em acessar esses vídeos, um link de download foi disponibilizado. Este link oferece acesso direto ao conteúdo, permitindo que os usuários baixem e visualizem os vídeos em alta definição.</p>
-            <div class="text-center">
-                <a href="https://checkout.droopay.com/230" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition duration-300">Baixar Vídeos</a>
-            </div>
-        </div>
+    <!-- VÍDEO VTURB -->
+    <div class="vsl" id="video-container">
+      <vturb-smartplayer id="vid-6b281ee6822baf9c57ec7a58" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 178.21782178217822% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/bc57c0de-f78c-434b-b765-bb75238ec35e/players/6b281ee6822baf9c57ec7a58/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
     </div>
 
+    <p class="sub">
+      Eu e as minhas quatro amigas gravamos tudo.<br>
+      <b>Só o que a gente faz quando ninguém está vendo.</b>
+    </p>
 
-    <footer>
-        <div class="mt-8 p-4 border-t text-center text-sm text-gray-600">
-            &copy; 2024 Mz News. Todos os direitos reservados.
-        </div>
-    </footer>
+    <div class="proof">
+      <span class="stars">★★★★★</span>
+      <span><b>+1300</b> assinantes</span>
+      <span><b>+4</b> vagas hoje</span>
+    </div>
+
+    <div class="seal">
+      <i>18</i>
+      <span>CONTEÚDO ADULTO · MAIORIDADE</span>
+    </div>
+
+  </div>
+
 </body>
-
 </html>
