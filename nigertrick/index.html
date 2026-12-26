@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Broadcast</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --live-bg: #fce7f3;
+      --live-dot: #e11d48;
+      --live-text: #be123c;
+      --badge-bg: #ecfdf5;
+      --badge-text: #047857;
+      --avatar-bg: #f3f4f6;
+      --avatar-text: #374151;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 24px 16px 56px;
+    }
+
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Top Live Header */
+    .live-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .status-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+    }
+
+    .pill-live {
+      background: var(--live-bg);
+      border-color: #fbcfe8;
+      color: var(--live-text);
+    }
+
+    .pill-live .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--live-dot);
+    }
+
+    .pill-watching {
+      background: #ffffff;
+      color: #374151;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 12px;
+    }
+
+    .broadcast-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .broadcast-meta strong {
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .headline {
+      font-size: clamp(28px, 4.6vw, 44px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: #0f172a;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Video Section */
+    .video-section {
+      margin: 22px auto 34px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .video-frame {
+      width: 100%;
+      max-width: 400px;
+      background: #000;
+      overflow: hidden;
+    }
+
+    /* Comments Feed (sem campo de inserir comentário) */
+    .comments-section {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .comments-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comments-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .live-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .comment-list {
+      list-style: none;
+    }
+
+    .comment-item {
+      display: flex;
+      gap: 14px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar {
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--avatar-bg);
+      color: var(--avatar-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .comment-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .comment-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .author-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .author-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .comment-time {
+      font-size: 12px;
+      color: #9ca3af;
+      white-space: nowrap;
+    }
+
+    .comment-text {
+      margin-top: 8px;
+      font-size: 15px;
+      color: #374151;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="live-header">
+      <div class="status-row">
+        <span class="pill pill-live">
+          <span class="dot"></span>
+          LIVE NOW
+        </span>
+        <span class="pill pill-watching">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          1,356 watching
+        </span>
+      </div>
+
+      <div class="broadcast-meta">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#be123c" stroke-width="2" aria-hidden="true">
+          <path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" />
+          <circle cx="12" cy="9" r="2.5" />
+        </svg>
+        <span>Private broadcast across <strong>Africa</strong></span>
+      </div>
+
+      <h1 class="headline">
+        Do This For 3 Days and She Will Never Want Another Man Again
+      </h1>
+    </header>
+
+    <section class="video-section" aria-label="Live video player">
+      <div class="video-frame">
+        <vturb-smartplayer id="vid-6b2fc0dbd3d364507cdce185" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;">
+          <div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 134.8314606741573% 0 0; z-index: 0; background-color: black;"></div>
+        </vturb-smartplayer>
+        <script type="text/javascript">
+          var s = document.createElement("script");
+          s.src = "https://scripts.converteai.net/6888a56a-531c-4b17-bf13-1a48b42fefba/players/6b2fc0dbd3d364507cdce185/v4/player.js";
+          s.async = !0;
+          document.head.appendChild(s);
+        </script>
+      </div>
+    </section>
+
+    <section class="comments-section" aria-label="Live comments">
+      <div class="comments-header">
+        <h2 class="comments-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z" />
+          </svg>
+          Live comments
+        </h2>
+        <span class="live-badge">
+          <span class="dot"></span>
+          Live
+        </span>
+      </div>
+
+      <ul class="comment-list">
+        <li class="comment-item">
+          <div class="avatar">YO</div>
+          <div class="comment-body">
+            <div class="comment-top">
+              <div>
+                <div class="author-name">You</div>
+                <div class="author-sub">Watching live</div>
+              </div>
+              <span class="comment-time">Just now</span>
+            </div>
+            <p class="comment-text">wwww</p>
+          </div>
+        </li>
+
+        <li class="comment-item">
+          <div class="avatar">KN</div>
+          <div class="comment-body">
+            <div class="comment-top">
+              <div>
+                <div class="author-name">Kelechi N.</div>
+                <div class="author-sub">Enugu, Nigeria</div>
+              </div>
+              <span class="comment-time">Just now</span>
+            </div>
+            <p class="comment-text">She asked to see me tomorrow. First time in weeks.</p>
+          </div>
+        </li>
+
+        <li class="comment-item">
+          <div class="avatar">EA</div>
+          <div class="comment-body">
+            <div class="comment-top">
+              <div>
+                <div class="author-name">Emeka A.</div>
+                <div class="author-sub">Lagos, Nigeria</div>
+              </div>
+              <span class="comment-time">Just now</span>
+            </div>
+            <p class="comment-text">This explains exactly why she started pulling away.</p>
+          </div>
+        </li>
+
+        <li class="comment-item">
+          <div class="avatar">SN</div>
+          <div class="comment-body">
+            <div class="comment-top">
+              <div>
+                <div class="author-name">Sipho N.</div>
+                <div class="author-sub">Durban, South Africa</div>
+              </div>
+              <span class="comment-time">Just now</span>
+            </div>
+            <p class="comment-text">Day two and she's already laughing at my jokes again.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
